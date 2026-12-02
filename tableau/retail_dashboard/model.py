@@ -185,6 +185,7 @@ def build_model(branches, branch_zone, families, rls_rules):
       "WHEN 'Full year' THEN DATEADD('day', -1, DATEADD('year', 1, DATETRUNC('year', TODAY()))) "
       "WHEN 'Custom range' THEN [Parameters].[p End] "
       "ELSE TODAY() END)", "date")
+    C("Custom dates on", "[Parameters].[p Period] = 'Custom range'", "boolean")   # shows the custom start / end controls
     C("PY start", "DATEADD('year', -1, {{Period start}})", "date")
     C("PY end", "DATEADD('year', -1, {{Period end}})", "date")
     C("MTD start", "DATE(DATETRUNC('month', TODAY()))", "date")
@@ -201,6 +202,9 @@ def build_model(branches, branch_zone, families, rls_rules):
     C("Branch", "IFNULL([Branch (Geography mapping)], 'Unmapped')", "string")
     C("Family", "IFNULL([Family Actual (Sheet1)], 'Unmapped')", "string")
     C("Partner", "IFNULL([Patner (Partner Master Data)], [SoldToPartyName]) + ' (' + [SoldToPartyID] + ')'", "string")
+    # copies used only by top-N filters, so the shared Family / Partner filters can sit on the same sheet
+    C("Family (top)", "{{Family}}", "string")
+    C("Partner (top)", "{{Partner}}", "string")
     C("Is sale in period", "[Type] = 'Sales' AND DATE([InvoiceDate]) >= {{Period start}} AND DATE([InvoiceDate]) <= {{Period end}}", "boolean")
     C("Is sale in PY period", "[Type] = 'Sales' AND DATE([InvoiceDate]) >= {{PY start}} AND DATE([InvoiceDate]) <= {{PY end}}", "boolean")
     C("Is OB in period", "[Type] = 'OB' AND [Calendar Day] >= {{Period start}} AND [Calendar Day] <= {{Period end}}", "boolean")

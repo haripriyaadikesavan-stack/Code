@@ -364,9 +364,15 @@ def dashboard(R, S, dash):
                   style=(None, 4, 4), fixed=30, type_v2="text")]
     y = y0 + 30
     controls = []       # (key, zone attributes) for the phone layout
+    ctrl_vis = []       # custom start / end: shown only while Period = Custom range
+    custom_on = "Custom dates on" in R.by_caption
     for pname, mode in params:
         a = dict(mode=mode, param=f"[Parameters].[{pname}]", type_v2="paramctrl")
-        side.append(L.box(0, y, SIDE_W, CTRL_H, style=("#ffffff", 3, 0), fixed=CTRL_H, **a))
+        hide = custom_on and pname in ("p Start", "p End")
+        extra = {"hidden_by_user": "true"} if hide else {}
+        side.append(L.box(0, y, SIDE_W, CTRL_H, style=("#ffffff", 3, 0), fixed=CTRL_H, **a, **extra))
+        if hide:
+            ctrl_vis.append((L.last, "Custom dates on"))
         controls.append((pname, L.last, a))
         y += CTRL_H
     filter_deps = []
@@ -388,7 +394,7 @@ def dashboard(R, S, dash):
 
     # ---- content: one horizontal container per row
     content = []
-    swaps = []
+    swaps = list(ctrl_vis)
     y = y0
     for h, cells in rows:
         total = sum(c[1] for c in cells)
@@ -430,6 +436,8 @@ def dashboard(R, S, dash):
     # parameters: the panel's, plus every parameter the filter fields depend on (e.g. Policy category -> period);
     # without them Tableau cannot list a filter's values on a page that has no period control (MTD)
     fields = [R[f] if f in R.by_caption else R.fields[f] for f in filter_deps]
+    if ctrl_vis:
+        fields.append(R["Custom dates on"])
     closure, fparams = R.closure({f.key for f in fields}) if fields else (set(), set())
     pnames = sorted({p for p, _ in params} | fparams)
     by_ds = {}

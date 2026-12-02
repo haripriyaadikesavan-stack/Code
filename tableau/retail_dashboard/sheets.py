@@ -184,7 +184,15 @@ class Sheet:
         self.slices.append(ref)
 
     def top_n(self, ref, field, n, by_row_caption):
-        self.top_field = field          # a shared filter on this field would replace the top N filter
+        # The top N filter goes on a copy of the field ("<caption> (top)") when the model has one: Tableau keeps
+        # one filter per field and sheet, so a top N on the field itself would push out the shared dashboard
+        # filter on it (e.g. Family, Partner) and the sheet would ignore that filter.
+        copy = self.R.by_caption.get(f"{field.caption} (top)") if field.caption else None
+        if copy is not None:
+            field, ref = copy, self.use(copy, "dim")
+            self.slices.append(ref)
+        else:
+            self.top_field = field      # a shared filter on this field would replace the top N filter
         lvl = "[" + inst(field, "dim")[0] + "]"
         expr = f"SUM({self.R[by_row_caption].ref})"
         self.extra_fields.append(self.R[by_row_caption])

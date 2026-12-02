@@ -36,7 +36,7 @@ DRILL = {"Regions": ["R | Scorecard"], "Branches": ["B | Scorecard"], "Products"
 
 # shared dashboard filters: (field, filter group, context). Context filters also limit the LOD calculations.
 FILTERS = [("Region", 1, True), ("Branch", 2, True), ("ASM", 3, True), ("Partner", 4, True),
-           ("SoldToPartyID", 5, True), ("Family", 6, False), ("Helios Code", 7, False),
+           ("SoldToPartyID", 5, True), ("Family", 6, True), ("Helios Code", 7, True),
            ("RD/KRO", 8, True), ("Tier Category", 9, True), ("Policy category", 10, False), ("Partner growth band", 11, False)]
 PAV_FILTERS = [("Zone/Region", 21, True), ("Branch (Pavilion Sales)", 22, True), ("KRO/RO", 23, True)]
 
@@ -731,7 +731,7 @@ def filters_for(dash):
     return FILTERS
 
 
-SIDE_NOTE = ("Filters apply to every sheet of every page. Growth compares the same dates last year "
+SIDE_NOTE = ("Filters apply to every sheet of every page. Periods run to today; choose 'Custom range' to enter your own start and end dates. Growth compares the same dates last year "
              "(green = growth, red = decline).\n"
              "Monthly and yearly targets: "
              "Both net; gross = net / 0.83. Partner targets are gross; net = gross x 0.83.\n"

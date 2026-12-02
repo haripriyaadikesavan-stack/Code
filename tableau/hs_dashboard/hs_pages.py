@@ -30,7 +30,7 @@ DASHBOARDS = [dash for _, dash, _ in CHAPTERS]
 NOTES = {dash: note for _, dash, note in CHAPTERS}
 DRILL = {"Regions": ["R | Scorecard"], "Branches": ["B | Scorecard"]}
 FILTERS = [("Region", 1, True), ("Branch", 2, True), ("ASM", 3, True), ("Partner", 4, True), ("SoldToPartyID", 5, True),
-           ("Activity", 6, False), ("Family", 7, False), ("RD/KRO", 8, True), ("Tier Category", 9, True),
+           ("Activity", 6, True), ("Family", 7, True), ("RD/KRO", 8, True), ("Tier Category", 9, True),
            ("Partner growth band", 10, False)]
 PHONE_FILTERS = ["Region", "Branch", "ASM", "Partner", "Activity", "Partner growth band"]
 rp.EST.update({"Activity": 5, "GTM": 2, "Commit activity": 5})
@@ -278,7 +278,7 @@ def filters_for(dash):
 def side_note():
     reb = ("Net = gross x (1 - rebate); type the rebate rates above (0.13 = 13%). " if EDITABLE else
            "Net = gross x (1 - rebate): Retail 13% / Project 5.1% this year, 12.2% / 4.5% last year. ")
-    return ("Filters apply to every sheet of every page. Growth compares the same dates last year (green = growth, red = decline).\n"
+    return ("Filters apply to every sheet of every page. Periods run to today; choose 'Custom range' to enter your own start and end dates. Growth compares the same dates last year (green = growth, red = decline).\n"
             + reb + "Retail = pricing class EKR / ERW, or FD; the rest is Project.\n"
             "Monthly and yearly targets are net (gross = net / 0.83); commits are net (gross = net / 0.87); partner targets are gross.\n"
             "Without FD removes FD sales, OB, backlog, FD commits and FD yearly targets.")

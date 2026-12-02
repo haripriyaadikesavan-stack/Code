@@ -21,7 +21,7 @@ DASHBOARDS = [dash for _, dash, _ in CHAPTERS]
 NOTES = {dash: note for _, dash, note in CHAPTERS}
 DRILL = {"Regions & Branches": ["B | Scorecard"]}
 FILTERS = [("Region", 1, True), ("Branch", 2, True), ("SPOC", 3, True), ("Partner", 4, True), ("SoldToPartyID", 5, True),
-           ("Wiser version", 6, False), ("RD/KRO", 7, True), ("Partner growth band", 8, False)]
+           ("Wiser version", 6, True), ("RD/KRO", 7, True), ("Partner growth band", 8, False)]
 SV_FILTERS = [("Service region", 21, True), ("Service branch", 22, True), ("Work order group", 23, False),
               ("Problem category", 24, False)]
 PHONE_FILTERS = ["Region", "Branch", "SPOC", "Partner", "Wiser version", "Partner growth band",
@@ -249,7 +249,7 @@ def filters_for(dash):
     return SV_FILTERS if dash == "Services" else FILTERS
 
 
-SIDE_NOTE = ("Filters apply to every sheet of every page. Wiser = family Wiser in the material master. Growth compares the same "
+SIDE_NOTE = ("Filters apply to every sheet of every page. Periods run to today; choose 'Custom range' to enter your own start and end dates. Wiser = family Wiser in the material master. Growth compares the same "
              "dates last year (green = growth, red = decline).\n"
              "Retail = pricing class EKR / ERW; the rest is Project. Yearly Wiser targets as set; monthly targets are net "
              "(gross = net / 0.83).\n"

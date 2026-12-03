@@ -327,10 +327,11 @@ def build_sheets(R):
     add(kpi(R, "K | New partners", "New / revival partners", "New partners", ("Their sales  ", "New partner sales CY"), units=False))
     add(kpi(R, "K | Lapsed", "Lapsed partners", "Lapsed partners", ("Active last year  ", "Active partners PY"), units=False))
     add(kpi(R, "K | New share", "New partners' share of sales", "New partner sales %", ("Growth  ", "New partner growth %"), units=False))
-    add(kpi(R, "K | NP partners", "Network expansion partners", "N/w expansion partners", ("Buying this period  ", "N/w expansion buying"), units=False))
-    add(kpi(R, "K | NP sales", "Network expansion sales", "N/w expansion sales", ("Share of sales  ", "N/w expansion share %")))
-    add(kpi(R, "K | NP target", "Network expansion sales target achieved", "N/w expansion target Ach %", ("Target  ", "New partner sales target")))
-    add(kpi(R, "K | NP eligible", "Partners qualifying for the policy incentive", "Policy-qualified partners",
+    add(kpi(R, "K | Retail sales", "Retail sales", "Sales", ("N/w expansion share  ", "N/w expansion share %")))
+    add(kpi(R, "K | NP sales", "N/w expansion sales", "N/w expansion sales", ("Growth  ", "N/w expansion growth %")))
+    add(kpi(R, "K | NP partners", "N/w expansion partners", "N/w expansion partners", ("Buying this period  ", "N/w expansion buying"), units=False))
+    add(kpi(R, "K | NP target", "N/w expansion target achieved", "N/w expansion target Ach %", ("Target  ", "New partner sales target")))
+    add(kpi(R, "K | NP eligible", "Policy-qualified partners", "Policy-qualified partners",
             ("Est. incentive  ", "Est. policy incentive"), units=False))
     add(kpi(R, "K | New geo", "New geo cities", "New geo cities", ("Their sales  ", "New geo sales"), units=False))
     add(kpi(R, "K | Monthly target", "Monthly target achieved", "Monthly Ach %", ("Monthly target  ", "Monthly target")))
@@ -338,8 +339,8 @@ def build_sheets(R):
     add(kpi(R, "K | Yearly balance", "Balance to yearly target", "Balance to yearly target", ("Year gone  ", "Year gone %")))
     add(kpi(R, "K | Annual partner", "Annual target (QTOD)", "Annual target (100%)", ("Achieved  ", "Annual Ach %")))
     add(kpi(R, "K | Partner FY", "Partner target (FY)", "Partner FY target", ("Achieved  ", "Partner FY Ach %")))
-    add(kpi(R, "K | Wiser target", "Wiser annual target (QTOD)", "Wiser annual target", ("Achieved  ", "Wiser annual Ach %")))
-    add(kpi(R, "K | Zeta target", "Zeta annual target (QTOD)", "Zeta annual target", ("Achieved  ", "Zeta annual Ach %")))
+    add(kpi(R, "K | Wiser target", "Wiser target (QTOD)", "Wiser annual target", ("Achieved  ", "Wiser annual Ach %")))
+    add(kpi(R, "K | Zeta target", "Zeta target (QTOD)", "Zeta annual target", ("Achieved  ", "Zeta annual Ach %")))
     add(kpi(R, "K | SSP sales", "Sales through SSPs", "SSP sales", ("Growth  ", "SSP growth %")))
     add(kpi(R, "K | SSP target", "SSP target", "SSP target", ("Achieved  ", "SSP Ach %")))
     add(kpi(R, "K | Sales to OB", "Sales to OB", "Sales to OB %", ("Sales  ", "Sales")))
@@ -761,9 +762,10 @@ LAYOUT = {
                  (280, [("Pa | New partners", 2), ("Pa | Onboarded", 1)]),
                  (300, [("Pa | Top partners", 1)]), (440, [("Pa | Declining", 1)])],
     "All Partners": [H("All Partners"), (1200, [("AP | All partners", 1)]), (800, [("AP | By month", 1)])],
-    "Network Expansion": [K("K | NP partners", "K | NP sales", "K | NP target", "K | NP eligible", "K | New geo"),
-                          (300, [("PO | Summary", 3), ("PO | Buckets", 2)]), (300, [("NG | Categories", 1)]),
-                          (300, [("NG | Eligibility", 1)]), (270, [("NG | Regions", 1)]),
+    "Network Expansion": [K("K | Retail sales", "K | NP sales", "K | NP partners"),
+                          K("K | NP target", "K | NP eligible", "K | New geo"),
+                          (330, [("PO | Summary", 1)]), (260, [("PO | Buckets", 1)]), (340, [("NG | Categories", 1)]),
+                          (380, [("NG | Eligibility", 1)]), (270, [("NG | Regions", 1)]),
                           (270, [("NG | Region x category", 1), ("NG | Tier", 1)]), (200, [("NG | Type", 1)]),
                           (260, [("NG | Products", 1)]), (700, [("NG | Partners", 1)]), (520, [("NG | Cities", 1)])],
     "Monthly Targets": [H("Monthly Targets"), K("K | Monthly target", "K | Monthly gap", "K | Sales", "K | Data"),

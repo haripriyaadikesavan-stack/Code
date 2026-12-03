@@ -37,7 +37,7 @@ NP_ALIASES = {
     "Policy new assigned target": "Assigned target (pro-rata)", "Policy new Ach %": "Ach % vs assigned target",
     "Policy new count Ach %": "Count Ach %",
     "N/w expansion partners": "Partners ", "N/w expansion buying": "Buying this period ", "N/w expansion sales": "Sales  ",
-    "N/w expansion sales PY": "Sales PY  ", "N/w expansion growth %": "Growth %   ", "N/w expansion share %": "Share of all sales % ",
+    "N/w expansion sales PY": "Sales PY  ", "N/w expansion growth %": "Growth %   ", "N/w expansion share %": "Share of all Retail sales %",
     "N/w expansion sales per partner": "Sales per buying partner ", "N/w expansion assigned target": "Assigned target (pro-rata) ",
     "N/w expansion Ach %": "Ach % vs assigned target ", "N/w expansion target Ach %": "Sales Ach %  ",
     "Est. policy incentive": "Est. incentive", "Policy Ach % (year, gross)": "Ach % (year)", "Policy new target Ach %": "Sales Ach % ", "Policy new sales per partner": "Sales per buying partner",

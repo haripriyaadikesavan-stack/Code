@@ -27,6 +27,32 @@ C_RED = "#c0392b"
 C_AMBER = "#e8a33d"
 C_TEXT = "#333333"
 C_MUTED = "#6b6b6b"
+C_OB = "#4e79a7"          # order book
+
+# one colour per measure on every chart (and its legend), so order book never looks like sales
+MEASURE_COLOURS = {"Sales": C_MID, "MTD sales": C_MID, "SSP sales": C_MID,
+                   "Sales PY": C_PY, "MTD sales LY": C_PY, "SSP sales PY": C_PY, "OB PY": C_PY,
+                   "Sales 2 years ago": "#9fd3b5", "OB": C_OB, "MTD OB": C_OB,
+                   "Monthly target": C_TARGET, "Sales commit": C_TARGET}
+# fixed colours for the values of the dimensions that colour lines (legend lists them in this order)
+VALUE_COLOURS = {"Region": {"East": "#1f7a4d", "North": "#4e79a7", "South": "#e8a33d", "West1": "#8e5ea2",
+                            "West2": "#c0392b", "Unmapped": C_PY},
+                 "GTM": {"Retail": C_MID, "Project": C_OB},
+                 "Wiser version": {"Wiser 1.0": C_OB, "Wiser 2.0": C_MID, "Unmapped": C_PY},
+                 "Work order group": {"Installation": C_MID, "Repair": C_TARGET, "Other": C_PY}}
+
+
+def colour_style_xml(R):
+    """Datasource colour palettes: Measure Names (MEASURE_COLOURS) and the line dimensions (VALUE_COLOURS)."""
+    mn = lambda c: f'"[{DS}].[usr:{R[c].name}:qk]"'
+    maps = "".join(f"<map to='{col}'><bucket>{txt(mn(c))}</bucket></map>" for c, col in MEASURE_COLOURS.items()
+                   if c in R.by_caption)
+    enc = f"<encoding attr='color' field='[:Measure Names]' type='palette'>{maps}</encoding>"
+    for dim, vals in VALUE_COLOURS.items():
+        if dim in R.by_caption:
+            vm = "".join(f"<map to='{col}'><bucket>{txt(chr(34) + v + chr(34))}</bucket></map>" for v, col in vals.items())
+            enc += f"<encoding attr='color' field='[none:{R[dim].name}:nk]' type='palette'>{vm}</encoding>"
+    return f"<style><style-rule element='mark'>{enc}</style-rule></style>"
 C_HEAD_BG = "#e9f0ec"
 C_BAND = "#f7f9f8"
 

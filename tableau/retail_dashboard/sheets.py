@@ -40,13 +40,33 @@ def run(text, color=C_TEXT, size=9, bold=False):
     return f"<run{b} fontcolor={attr(color)} fontname={attr(font)} fontsize={attr(size)}>{txt(text)}</run>"
 
 
-def title_runs(title, subtitle=None, param_units=True):
+def title_runs(title, subtitle=None, param_units=True, legend=None):
     r = run(title, C_DARK, 11, True)
     if param_units:
         r += run(" (", C_DARK, 11, True) + run(UNITS_TOKEN, C_DARK, 11, True) + run(")", C_DARK, 11, True)
     if subtitle:
         r += run("\n" + subtitle, C_MUTED, 8)
+    if legend:
+        # colour key under the title: a coloured square and the name of each series, on one line
+        r += run("\n", C_TEXT, 8)
+        for i, (label, colour) in enumerate(legend):
+            r += run(("    " if i else "") + "\u25a0 ", colour, 10) + run(label, C_TEXT, 8)
     return r
+
+
+_COLOUR_WORD = re.compile(r"^((dark green|light green|green|grey|gray|amber|red|blue)\s*=|colou?r\s*=\s*growth)", re.I)
+
+
+def drop_colour_notes(sub):
+    """Subtitle without its 'green = ..., grey = ...' notes (the legend shows them); None when nothing is left."""
+    if not sub:
+        return sub
+    keep = []
+    for part in re.split(r"(?<=[;.])\s+|,\s+(?=(?:dark green|light green|green|grey|gray|amber|red|blue)\s*=)|;\s*", sub):
+        if part and not _COLOUR_WORD.match(part.strip()):
+            keep.append(part.strip().rstrip(";"))
+    out = "; ".join(k for k in keep if k)
+    return out or None
 
 
 STYLE_BASE = """

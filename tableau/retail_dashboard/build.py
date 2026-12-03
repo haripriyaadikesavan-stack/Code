@@ -12,7 +12,7 @@ import zipfile
 
 from lxml import etree
 
-from core import NP_ALIASES, DS_CAPTIONS, C_BG, C_DARK, C_MID, C_MUTED, C_PY, C_TARGET, DS, DS_CAPTION, PDS, X, attr, inst_xml, new_uuid, txt
+from core import colour_style_xml, NP_ALIASES, DS_CAPTIONS, C_BG, C_DARK, C_MID, C_MUTED, C_PY, C_TARGET, DS, DS_CAPTION, PDS, X, attr, inst_xml, new_uuid, txt
 
 SIDE_BG = "#e9f0ec"
 from model import build_model
@@ -202,17 +202,7 @@ def clean_datasource(ds, R, dsname, aliases=None):
 
 
 def style_xml(R):
-    """Measure Names colours: this year green, last year grey, two years ago light green, targets amber."""
-    mn = lambda c: f'"[{DS}].[usr:{R[c].name}:qk]"'
-    green = ["Sales", "OB", "MTD sales", "SSP sales"]
-    grey = ["Sales PY", "OB PY", "MTD sales LY", "SSP sales PY"]
-    amber = ["Monthly target"]
-    light = ["Sales 2 years ago"]
-    maps = "".join(f"<map to='{C_MID}'><bucket>{txt(mn(c))}</bucket></map>" for c in green)
-    maps += "".join(f"<map to='{C_PY}'><bucket>{txt(mn(c))}</bucket></map>" for c in grey)
-    maps += "".join(f"<map to='{C_TARGET}'><bucket>{txt(mn(c))}</bucket></map>" for c in amber)
-    maps += "".join(f"<map to='#9fd3b5'><bucket>{txt(mn(c))}</bucket></map>" for c in light)
-    return f"<style><style-rule element='mark'><encoding attr='color' field='[:Measure Names]' type='palette'>{maps}</encoding></style-rule></style>"
+    return colour_style_xml(R)
 
 
 def params_datasource(R):

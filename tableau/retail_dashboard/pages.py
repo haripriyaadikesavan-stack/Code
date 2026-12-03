@@ -5,9 +5,9 @@ Activity, Partner type and Tier are dashboard filters shared by every sheet.
 Dashboards are built from layout containers (rows of sheets), so they can be
 rearranged in Tableau.
 """
-from core import C_DARK, C_MID, C_TARGET, PDS
+from core import C_DARK, C_MID, C_TARGET, MEASURE_COLOURS, NP_ALIASES, PDS, VALUE_COLOURS
 from model import MONTHS, MTD_VIEWS, TARGET_VIEWS
-from sheets import (ACH_SCALE, GROWTH_SCALE, Sheet, column_scale, kpi, nav, run, title_runs, is_value)
+from sheets import (ACH_SCALE, GROWTH_SCALE, Sheet, column_scale, drop_colour_notes, kpi, nav, run, title_runs, is_value)
 
 # the story: (button label, dashboard name, one-line purpose)
 CHAPTERS = [
@@ -109,10 +109,21 @@ def table(R, name, title, dims, measures, sub=None, total=True, sort_by=None, to
     return s
 
 
+def measure_legend(measures):
+    return [(NP_ALIASES.get(m, m), MEASURE_COLOURS.get(m, C_MID)) for m in measures if isinstance(m, str)]
+
+
+def value_legend(dim):
+    return [(v, c) for v, c in VALUE_COLOURS.get(dim, {}).items() if v != "Unmapped"] or None
+
+
 def hbar(R, name, title, dim, measure, sub=None, scale=None, top=None, nonnull="Has sales (agg)", sort=True,
          exclude_null=False, color=None, vertical=False):
     """Single-measure bar chart, sorted, labelled; value axis hidden."""
-    s = Sheet(R, name, title_runs(title, sub, param_units=is_value(R, measure)), "chart")
+    legend = None
+    if scale and scale[1] is GROWTH_SCALE:
+        legend, sub = [("Growing vs last year", GROWTH_SCALE[3][1]), ("Declining", GROWTH_SCALE[3][0])], drop_colour_notes(sub)
+    s = Sheet(R, name, title_runs(title, sub, param_units=is_value(R, measure), legend=legend), "chart")
     f = F(R, dim)
     dref = s.use(f, "dim")
     val = s.use(measure, "usr")
@@ -144,7 +155,8 @@ def hbar(R, name, title, dim, measure, sub=None, scale=None, top=None, nonnull="
 
 
 def trend(R, name, title, measures, sub=None, dim="Month", nonnull="Has activity (agg)"):
-    s = Sheet(R, name, title_runs(title, sub, param_units=is_value(R, measures[0])), "chart")
+    s = Sheet(R, name, title_runs(title, drop_colour_notes(sub), param_units=is_value(R, measures[0]),
+                                  legend=measure_legend(measures)), "chart")
     dref = s.use(dim, "dim")
     s.measures(measures)
     s.encodings.append(("color", s.mn))
@@ -157,7 +169,8 @@ def trend(R, name, title, measures, sub=None, dim="Month", nonnull="Has activity
 
 
 def grouped_bars(R, name, title, dim, measures, sub=None, nonnull="Has sales (agg)", horizontal=False):
-    s = Sheet(R, name, title_runs(title, sub, param_units=is_value(R, measures[0])), "chart")
+    s = Sheet(R, name, title_runs(title, drop_colour_notes(sub), param_units=is_value(R, measures[0]),
+                                  legend=measure_legend(measures)), "chart")
     f = F(R, dim)
     dref = s.use(f, "dim")
     s.measures(measures)
@@ -176,7 +189,8 @@ def grouped_bars(R, name, title, dim, measures, sub=None, nonnull="Has sales (ag
 
 
 def lines_by(R, name, title, dim, colour_dim, measure, sub=None, nonnull="Has sales (agg)"):
-    s = Sheet(R, name, title_runs(title, sub, param_units=is_value(R, measure)), "chart")
+    s = Sheet(R, name, title_runs(title, drop_colour_notes(sub), param_units=is_value(R, measure),
+                                  legend=value_legend(colour_dim)), "chart")
     dref = s.use(dim, "dim")
     cref = s.use(F(R, colour_dim), "dim")
     val = s.use(measure, "usr")

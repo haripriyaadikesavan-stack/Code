@@ -16,19 +16,14 @@ from lxml import etree  # noqa: E402
 import build as engine  # noqa: E402  (the Retail layout engine)
 import wiser_model  # noqa: E402
 import wiser_pages  # noqa: E402
-from core import C_MID, C_PY, C_TARGET, DS, X, txt  # noqa: E402
+from core import colour_style_xml, C_MID, C_PY, C_TARGET, DS, X, txt  # noqa: E402
 
 SRC_TWB = "Wiser Performance Dashboard.twb"
 HYPER = "Data/Extracts/federated_14wc2mc1wc09dr1b4kqf30.hyper"
 
 
 def style_xml(R):
-    mn = lambda c: f'"[{DS}].[usr:{R[c].name}:qk]"'
-    maps = "".join(f"<map to='{C_MID}'><bucket>{txt(mn(c))}</bucket></map>" for c in ["Sales", "OB", "MTD sales"])
-    maps += "".join(f"<map to='{C_PY}'><bucket>{txt(mn(c))}</bucket></map>" for c in ["Sales PY", "OB PY", "MTD sales LY"])
-    maps += f"<map to='{C_TARGET}'><bucket>{txt(mn('Monthly target'))}</bucket></map>"
-    maps += f"<map to='#9fd3b5'><bucket>{txt(mn('Sales 2 years ago'))}</bucket></map>"
-    return f"<style><style-rule element='mark'><encoding attr='color' field='[:Measure Names]' type='palette'>{maps}</encoding></style-rule></style>"
+    return colour_style_xml(R)
 
 
 def main(src, out):

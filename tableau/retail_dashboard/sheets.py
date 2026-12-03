@@ -48,9 +48,10 @@ def title_runs(title, subtitle=None, param_units=True, legend=None):
         r += run("\n" + subtitle, C_MUTED, 8)
     if legend:
         # colour key under the title: a coloured square and the name of each series, on one line
-        r += run("\n", C_TEXT, 8)
+        # the line break goes inside the first square's run (a run holding only a line break is dropped);
+        # no-break spaces keep each square next to its name when the line wraps
         for i, (label, colour) in enumerate(legend):
-            r += run(("    " if i else "") + "\u25a0 ", colour, 10) + run(label, C_TEXT, 8)
+            r += run(("\n" if i == 0 else "    ") + "\u25a0\u00a0", colour, 10) + run(label.replace(" ", "\u00a0"), C_TEXT, 8)
     return r
 
 

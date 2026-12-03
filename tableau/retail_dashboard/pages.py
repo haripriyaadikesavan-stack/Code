@@ -328,7 +328,7 @@ def build_sheets(R):
     add(kpi(R, "K | Lapsed", "Lapsed partners", "Lapsed partners", ("Active last year  ", "Active partners PY"), units=False))
     add(kpi(R, "K | New share", "New partners' share of sales", "New partner sales %", ("Growth  ", "New partner growth %"), units=False))
     add(kpi(R, "K | Retail sales", "Retail sales", "Sales", ("N/w expansion share  ", "N/w expansion share %")))
-    add(kpi(R, "K | NP sales", "N/w expansion sales", "N/w expansion sales", ("Growth  ", "N/w expansion growth %")))
+    add(kpi(R, "K | NP sales", "N/w expansion sales", "N/w expansion sales"))
     add(kpi(R, "K | NP partners", "N/w expansion partners", "N/w expansion partners", ("Buying this period  ", "N/w expansion buying"), units=False))
     add(kpi(R, "K | NP target", "N/w expansion target achieved", "N/w expansion target Ach %", ("Target  ", "New partner sales target")))
     add(kpi(R, "K | NP eligible", "Policy-qualified partners", "Policy-qualified partners",
@@ -487,10 +487,10 @@ def build_sheets(R):
     add(matrix(R, "NG | Products", "Network expansion sales by activity and region", ["Region"], "Helios Code", "N/w expansion sales",
                nonnull="N/w expansion sales", widths=[80]))
     s = add(table(R, "NG | Partners", "Network expansion partners - policy status",
-                  ["Region", "Branch", "Partner", "Policy category", "Policy status", "First sale this year"],
+                  ["Region", "Branch", "Partner", "Policy category", "Policy status", "First sale"],
                   ["Assigned target", "Sales this year (gross)", "Policy Ach % (year, gross)", "Sales", "Est. policy incentive"],
                   sub="Assigned target in the selected value; achievement and eligibility on this year's gross sales, as the policy. "
-                      "First sale this year: yyyy-mm-dd",
+                      "First sale: yyyy-mm-dd",
                   widths=[60, 80, 230, 190, 210, 90], col_width=80, sort_by="Sales this year (gross)", sort_dims=[2], fit=None,
                   nonnull="N/w expansion partners"), "P", "P")
     s.member_filter("Policy group", NE, context=False)
@@ -765,9 +765,9 @@ LAYOUT = {
     "Network Expansion": [K("K | Retail sales", "K | NP sales", "K | NP partners"),
                           K("K | NP target", "K | NP eligible", "K | New geo"),
                           (330, [("PO | Summary", 1)]), (260, [("PO | Buckets", 1)]), (340, [("NG | Categories", 1)]),
-                          (380, [("NG | Eligibility", 1)]), (270, [("NG | Regions", 1)]),
-                          (270, [("NG | Region x category", 1), ("NG | Tier", 1)]), (200, [("NG | Type", 1)]),
-                          (260, [("NG | Products", 1)]), (700, [("NG | Partners", 1)]), (520, [("NG | Cities", 1)])],
+                          (380, [("NG | Eligibility", 1)]), (200, [("NG | Type", 1)]),
+                          (270, [("NG | Region x category", 1), ("NG | Tier", 1)]),
+                          (260, [("NG | Products", 1)]), (270, [("NG | Regions", 1)]), (700, [("NG | Partners", 1)]), (520, [("NG | Cities", 1)])],
     "Monthly Targets": [H("Monthly Targets"), K("K | Monthly target", "K | Monthly gap", "K | Sales", "K | Data"),
                         (400, [("MT | Monthly", 1), ("MT | Chart", 1)]), (800, [("MT | Branch x month", 1)]),
                         (520, [("MT | Focus", 1)])],

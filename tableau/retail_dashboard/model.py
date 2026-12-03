@@ -695,7 +695,7 @@ def build_model(branches, branch_zone, families, rls_rules):
     A("Policy Ach % (year, gross)", "MAX({{Policy ach gross}})", fmt=FMT_P)
     A("Sales this year (gross)", "MAX({{Partner gross CY (lod)}}) / MIN({{Units divisor}})")
     # a dimension (text), not a measure: Measure Values only takes numbers
-    C("First sale this year", "IF NOT ISNULL({{Partner first sale CY (lod)}}) THEN STR({{Partner first sale CY (lod)}}) END", "string")
+    C("First sale", "IF NOT ISNULL({{Partner first sale CY (lod)}}) THEN STR({{Partner first sale CY (lod)}}) END", "string")
     A("New geo cities", "COUNTD({{New geo city (row)}})", "integer", FMT_N)
     A("New geo partners", "COUNTD({{New geo partner (row)}})", "integer", FMT_N)
     A("New geo sales", "SUM({{New geo sale (row)}})")

@@ -170,6 +170,10 @@ def main(path):
                         errs.append(f"sheet {name}: usr instance on row-level calc {calcs[n].get('caption')}")
                     if der in ("None", "Sum") and agg:
                         errs.append(f"sheet {name}: {der} instance on aggregate calc {calcs[n].get('caption')}")
+                # Measure Values / a measure shelf only takes numbers: a date, text or true/false measure breaks the sheet
+                col = next((c for c in dd.findall("column") if c.get("name") == n), None)
+                if ci.get("type") == "quantitative" and col is not None and col.get("datatype") in ("date", "datetime", "string", "boolean"):
+                    errs.append(f"sheet {name}: {col.get('datatype')} field {col.get('caption') or n} used as a number (Measure Values)")
         # numbers that do not fit show as ####; text fields (":nk]") are cut off instead
         texts = sum(1 for e in w.iter("text") if e.get("column") and not e.get("column").endswith(":nk]"))
         if texts > 2 and w.find(".//mark").get("class") == "Text" and "Multiple Values" not in s:

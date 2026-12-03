@@ -486,11 +486,11 @@ def build_sheets(R):
     add(matrix(R, "NG | Products", "Network expansion sales by activity and region", ["Region"], "Helios Code", "N/w expansion sales",
                nonnull="N/w expansion sales", widths=[80]))
     s = add(table(R, "NG | Partners", "Network expansion partners - policy status",
-                  ["Region", "Branch", "Partner", "Policy category", "Policy status"],
-                  ["First sale this year", "Assigned target", "Sales this year (gross)", "Policy Ach % (year, gross)", "Sales",
-                   "Est. policy incentive"],
-                  sub="Assigned target in the selected value; achievement and eligibility on this year's gross sales, as the policy",
-                  widths=[60, 80, 230, 190, 210], col_width=80, sort_by="Sales this year (gross)", sort_dims=[2], fit=None,
+                  ["Region", "Branch", "Partner", "Policy category", "Policy status", "First sale this year"],
+                  ["Assigned target", "Sales this year (gross)", "Policy Ach % (year, gross)", "Sales", "Est. policy incentive"],
+                  sub="Assigned target in the selected value; achievement and eligibility on this year's gross sales, as the policy. "
+                      "First sale this year: yyyy-mm-dd",
+                  widths=[60, 80, 230, 190, 210, 90], col_width=80, sort_by="Sales this year (gross)", sort_dims=[2], fit=None,
                   nonnull="N/w expansion partners"), "P", "P")
     s.member_filter("Policy group", NE, context=False)
     add(table(R, "NG | Cities", "New geo cities - first sales this year (none in the previous two years)",
